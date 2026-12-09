@@ -12,11 +12,11 @@ This is a working browser prototype and a reusable Chennai world-building founda
 
 Use **Node.js 22.12+** (Node 24 LTS recommended), npm and a modern WebGL-capable browser.
 
-Clone this repository (or extract the source ZIP), then download `chennai-runtime.zip` from the matching [release](https://github.com/aroonsekar/polam-right-open/releases/tag/v0.1.0). Extract it **into the project root**, so `public/world/manifest.json` exists. The optional GIS pack is not needed to play.
+Clone this repository (or extract the source ZIP), then download `chennai-runtime.zip` from the matching [release](https://github.com/aroonsekar/chennai-open-source/releases/tag/v0.1.0). Extract it **into the project root**, so `public/world/manifest.json` exists. The optional GIS pack is not needed to play.
 
 ```sh
-git clone https://github.com/aroonsekar/polam-right-open.git
-cd polam-right-open
+git clone https://github.com/aroonsekar/chennai-open-source.git
+cd chennai-open-source
 # Extract chennai-runtime.zip here before continuing.
 npm ci
 npm run data:verify

@@ -34,7 +34,7 @@ Before publishing, inspect `docs/release/AUDIT.md` and the exported inventory. R
 
 ## Publication checklist (owner authorised 9 December 2026)
 
-1. Create a **new** empty public GitHub repository with an available name (for example `polam-right-open`; `polam-right` is already used by the private research repository). Keep the private research repository private.
+1. The owner created the public repository [aroonsekar/chennai-open-source](https://github.com/aroonsekar/chennai-open-source). Keep the original research repository private; do not push its historical refs.
 2. Extract only `polam-right-source.zip` into a clean folder. Initialize a new Git history there; do not copy `.git` or push old refs.
 3. Commit/push that source tree as the new repository's default branch. The provided `.gitignore` keeps runtime packs and generated outputs out of code history.
 4. Upload the matching runtime/GIS archives and `SHA256SUMS` as release assets; replace the README's handoff-only download note with the actual release URL.
