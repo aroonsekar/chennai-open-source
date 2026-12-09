@@ -1,0 +1,134 @@
+nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+nav a {
+  font-size: 12px;
+  color: #215e4d;
+  text-decoration: none;
+  background: #fff5dfdf;
+  padding: 10px;
+  border-radius: 12px;
+}
+.quality {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #215e4d;
+}
+.quality select {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px;
+  background: #fff5df;
+}
+#map {
+  width: 170px;
+  height: 170px;
+}
+#action:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.attribution {
+  position: fixed;
+  bottom: 6px;
+  right: 12px;
+  font-size: 9px;
+  color: #305c51;
+  background: #fff8e8b8;
+  padding: 3px;
+  border-radius: 4px;
+}
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+.touch button {
+  touch-action: none;
+}
+#view {
+  touch-action: none;
+}
+#status {
+  font-size: 11px;
+}
+.objective {
+  max-width: 390px;
+}
+#place {
+  overflow-wrap: anywhere;
+}
+#overlay[hidden] {
+  display: none;
+}
+#overlay {
+  z-index: 20;
+}
+#toast {
+  pointer-events: none;
+}
+header {
+  z-index: 4;
+}
+@media (max-width: 700px) {
+  nav {
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 160px;
+  }
+  nav a {
+    padding: 6px;
+    font-size: 10px;
+  }
+  .quality {
+    font-size: 0;
+  }
+  .quality select {
+    font-size: 10px;
+    padding: 6px;
+  }
+  #map {
+    width: 94px;
+    height: 94px;
+  }
+  .objective {
+    max-width: calc(100vw - 128px);
+  }
+  .attribution {
+    bottom: 2px;
+    font-size: 7px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand small {
+    font-size: 7px;
+  }
+  .touch {
+    bottom: 18px;
+  }
+  .touch button {
+    width: 46px;
+  }
+  .touch > div {
+    gap: 4px;
+  }
+  footer {
+    bottom: 112px;
+  }
+  #toast {
+    bottom: 225px;
+  }
+  .objective p {
+    overflow-wrap: anywhere;
+  }
+  #place {
+    font-size: 18px;
+  }
+}

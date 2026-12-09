@@ -1,0 +1,567 @@
+{
+  "id": "central-v1",
+  "title": "Central Chennai \u00b7 16 areas",
+  "default": [
+    80.2700166,
+    13.0316473
+  ],
+  "area_km2": 93.53590330381715,
+  "bbox": [
+    80.18,
+    13.015,
+    80.3,
+    13.08
+  ],
+  "crs": "EPSG:32644",
+  "areas": [
+    {
+      "name": "Royapettah",
+      "source_ids": [
+        "n247689739"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2639706,
+          13.0554718
+        ]
+      },
+      "lonlat": [
+        80.2639706,
+        13.0554718
+      ],
+      "xy": [
+        420199.7493699441,
+        1443385.942334031
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "royapettah",
+      "cells": [
+        "utm44-209-721",
+        "utm44-209-722",
+        "utm44-210-721",
+        "utm44-210-722"
+      ]
+    },
+    {
+      "name": "Chepauk",
+      "source_ids": [
+        "n247690296"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2831179,
+          13.0645131
+        ]
+      },
+      "lonlat": [
+        80.2831179,
+        13.0645131
+      ],
+      "xy": [
+        422278.6246590017,
+        1444379.9146357614
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "chepauk",
+      "cells": [
+        "utm44-210-721",
+        "utm44-210-722",
+        "utm44-211-721",
+        "utm44-211-722"
+      ]
+    },
+    {
+      "name": "Teynampet",
+      "source_ids": [
+        "n243059228"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2498455,
+          13.0443237
+        ]
+      },
+      "lonlat": [
+        80.2498455,
+        13.0443237
+      ],
+      "xy": [
+        418664.5836203293,
+        1442157.5028400777
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "teynampet",
+      "cells": [
+        "utm44-208-720",
+        "utm44-208-721",
+        "utm44-209-720",
+        "utm44-209-721"
+      ]
+    },
+    {
+      "name": "Alwarpet",
+      "source_ids": [
+        "n243053506"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2545491,
+          13.0338602
+        ]
+      },
+      "lonlat": [
+        80.2545491,
+        13.0338602
+      ],
+      "xy": [
+        419171.19995575043,
+        1440998.7892443116
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "alwarpet",
+      "cells": [
+        "utm44-209-719",
+        "utm44-209-720",
+        "utm44-210-720"
+      ]
+    },
+    {
+      "name": "Mylapore",
+      "source_ids": [
+        "n247677540"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2700166,
+          13.0316473
+        ]
+      },
+      "lonlat": [
+        80.2700166,
+        13.0316473
+      ],
+      "xy": [
+        420847.7115790308,
+        1440749.1838305977
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "mylapore",
+      "cells": [
+        "utm44-209-720",
+        "utm44-210-719",
+        "utm44-210-720"
+      ]
+    },
+    {
+      "name": "Triplicane",
+      "source_ids": [
+        "n247689792"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2750704,
+          13.0604285
+        ]
+      },
+      "lonlat": [
+        80.2750704,
+        13.0604285
+      ],
+      "xy": [
+        421404.8144758281,
+        1443930.6609786474
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "triplicane",
+      "cells": [
+        "utm44-210-721",
+        "utm44-210-722",
+        "utm44-211-721",
+        "utm44-211-722"
+      ]
+    },
+    {
+      "name": "Mandaveli",
+      "source_ids": [
+        "n247677647"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2627877,
+          13.0258445
+        ]
+      },
+      "lonlat": [
+        80.2627877,
+        13.0258445
+      ],
+      "xy": [
+        420061.97951088153,
+        1440109.6878033967
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "mandaveli",
+      "cells": [
+        "utm44-209-719",
+        "utm44-209-720",
+        "utm44-210-719",
+        "utm44-210-720"
+      ]
+    },
+    {
+      "name": "Nungambakkam",
+      "source_ids": [
+        "n247688962"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.240487,
+          13.0620626
+        ]
+      },
+      "lonlat": [
+        80.240487,
+        13.0620626
+      ],
+      "xy": [
+        417655.7099018255,
+        1444122.362386613
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "nungambakkam",
+      "cells": [
+        "utm44-208-721",
+        "utm44-208-722",
+        "utm44-209-721",
+        "utm44-209-722"
+      ]
+    },
+    {
+      "name": "Kodambakkam",
+      "source_ids": [
+        "n247689032"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2242829,
+          13.049207
+        ]
+      },
+      "lonlat": [
+        80.2242829,
+        13.049207
+      ],
+      "xy": [
+        415894.46176389273,
+        1442705.9061520915
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "kodambakkam",
+      "cells": [
+        "utm44-207-720",
+        "utm44-207-721",
+        "utm44-208-720",
+        "utm44-208-721"
+      ]
+    },
+    {
+      "name": "Vadapalani",
+      "source_ids": [
+        "n14074374538"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2126772,
+          13.0526454
+        ]
+      },
+      "lonlat": [
+        80.2126772,
+        13.0526454
+      ],
+      "xy": [
+        414637.2465011818,
+        1443090.055617368
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "vadapalani",
+      "cells": [
+        "utm44-206-721",
+        "utm44-207-721",
+        "utm44-207-722"
+      ]
+    },
+    {
+      "name": "Virugambakkam",
+      "source_ids": [
+        "n300218898"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.1916925,
+          13.052264
+        ]
+      },
+      "lonlat": [
+        80.1916925,
+        13.052264
+      ],
+      "xy": [
+        412361.7838314238,
+        1443055.029977653
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "virugambakkam",
+      "cells": [
+        "utm44-205-721",
+        "utm44-206-721",
+        "utm44-206-722"
+      ]
+    },
+    {
+      "name": "Mambalam (source: West Mambalam)",
+      "source_ids": [
+        "n2241055790"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2199669,
+          13.0409414
+        ]
+      },
+      "lonlat": [
+        80.2199669,
+        13.0409414
+      ],
+      "xy": [
+        415423.67294514674,
+        1441793.1994453573
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "mambalam",
+      "cells": [
+        "utm44-207-720",
+        "utm44-207-721",
+        "utm44-208-720",
+        "utm44-208-721"
+      ]
+    },
+    {
+      "name": "T. Nagar (source: Thiyagaraya Nagar)",
+      "source_ids": [
+        "n12255801857"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.2335793,
+          13.0385946
+        ]
+      },
+      "lonlat": [
+        80.2335793,
+        13.0385946
+      ],
+      "xy": [
+        416898.9159481468,
+        1441529.1588220685
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "t-nagar",
+      "cells": [
+        "utm44-207-720",
+        "utm44-208-720",
+        "utm44-208-721"
+      ]
+    },
+    {
+      "name": "Poes Garden",
+      "source_ids": [
+        "n257899442"
+      ],
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          80.253316,
+          13.0437065
+        ]
+      },
+      "lonlat": [
+        80.253316,
+        13.0437065
+      ],
+      "xy": [
+        419040.6907100012,
+        1442088.134033619
+      ],
+      "location_inside_runtime": true,
+      "inspection_radius_m": 1000,
+      "inspection_area_km2": 3.1365484905459065,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "poes-garden",
+      "cells": [
+        "utm44-209-720",
+        "utm44-209-721",
+        "utm44-210-720",
+        "utm44-210-721"
+      ]
+    },
+    {
+      "name": "Boat Club Road",
+      "lonlat": [
+        80.2505545782779,
+        13.025204469650593
+      ],
+      "xy": [
+        418735.2308690878,
+        1440042.7828151372
+      ],
+      "viewpoint_method": "Halfway along the longest named source street segment, not a claimed landmark coordinate",
+      "source_ids": [
+        "w23135476",
+        "w23135478",
+        "w23135527",
+        "w181314854"
+      ],
+      "location_inside_runtime": true,
+      "source_named_road_length_m": 1435.024493617509,
+      "inspection_radius_m": 300,
+      "inspection_area_km2": 0.8443611101188877,
+      "inspection_area_covered_percent": 100.00000000000006,
+      "id": "boat-club-road",
+      "cells": [
+        "utm44-208-719",
+        "utm44-208-720",
+        "utm44-209-719",
+        "utm44-209-720"
+      ]
+    },
+    {
+      "name": "Rutland Gate Road",
+      "lonlat": [
+        80.25009533523512,
+        13.058944270583481
+      ],
+      "xy": [
+        418696.45295056707,
+        1443774.3882709017
+      ],
+      "viewpoint_method": "Halfway along the longest named source street segment, not a claimed landmark coordinate",
+      "source_ids": [
+        "w24375550",
+        "w24375560",
+        "w24375566",
+        "w214598762"
+      ],
+      "location_inside_runtime": true,
+      "source_named_road_length_m": 886.4420452838044,
+      "inspection_radius_m": 300,
+      "inspection_area_km2": 0.7120705609383823,
+      "inspection_area_covered_percent": 100.00000000000003,
+      "id": "rutland-gate-road",
+      "cells": [
+        "utm44-208-721",
+        "utm44-208-722",
+        "utm44-209-721",
+        "utm44-209-722"
+      ]
+    }
+  ],
+  "sectors": [
+    "utm44-205-719",
+    "utm44-205-720",
+    "utm44-205-721",
+    "utm44-205-722",
+    "utm44-205-723",
+    "utm44-206-719",
+    "utm44-206-720",
+    "utm44-206-721",
+    "utm44-206-722",
+    "utm44-206-723",
+    "utm44-207-719",
+    "utm44-207-720",
+    "utm44-207-721",
+    "utm44-207-722",
+    "utm44-207-723",
+    "utm44-208-719",
+    "utm44-208-720",
+    "utm44-208-721",
+    "utm44-208-722",
+    "utm44-208-723",
+    "utm44-209-719",
+    "utm44-209-720",
+    "utm44-209-721",
+    "utm44-209-722",
+    "utm44-209-723",
+    "utm44-210-719",
+    "utm44-210-720",
+    "utm44-210-721",
+    "utm44-210-722",
+    "utm44-210-723",
+    "utm44-211-719",
+    "utm44-211-720",
+    "utm44-211-721",
+    "utm44-211-722",
+    "utm44-211-723",
+    "utm44-212-719",
+    "utm44-212-720",
+    "utm44-212-721",
+    "utm44-212-722",
+    "utm44-212-723"
+  ],
+  "deferred": [
+    "Valasaravakkam"
+  ],
+  "scope_note": "Explicit processing envelope with exact accepted western acquisition edge; not official neighbourhood boundaries. Geometric source coverage, not complete architecture."
+}

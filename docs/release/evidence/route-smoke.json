@@ -1,0 +1,16 @@
+{
+  "checked": [
+    "/world.html",
+    "/character.html",
+    "/roads.html",
+    "/play.html",
+    "/auto.html",
+    "/world/coverage.html",
+    "/world/inferred/south-01/",
+    "/world/museum-study/",
+    "/licenses/THIRD_PARTY_NOTICES.md",
+    "/licenses/LICENSES/ODbL-1.0.txt"
+  ],
+  "errors": [],
+  "method": "Production browser route/initialisation and static notice smoke. Does not replace movement or geographic validation."
+}

@@ -1,0 +1,9 @@
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+1:43PM INF scanned ~259230119 bytes (259.23 MB) in 1.96s
+1:43PM INF no leaks found

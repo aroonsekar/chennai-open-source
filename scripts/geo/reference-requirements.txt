@@ -1,0 +1,3 @@
+# Optional Overture vector-reference acquisition, in addition to requirements.txt
+overturemaps==2.1.1
+pyarrow==26.0.1

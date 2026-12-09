@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="icon" href="data:," />
+  </head>
+  <body style="margin: 0">
+    <script type="module">
+      import * as T from "/node_modules/three/build/three.module.js";
+      import { WorldLighting } from "/src/world/rendering/lighting.ts";
+      import { buildSector } from "/src/world/rendering/sector.ts";
+      const scene = new T.Scene(),
+        renderer = new T.WebGLRenderer({ preserveDrawingBuffer: true });
+      renderer.setSize(768, 768);
+      document.body.append(renderer.domElement);
+      const light = new WorldLighting(scene, renderer);
+      light.setQuality("low");
+      const data = await (await fetch("/world/utm44-209-722.json")).json();
+      const root = buildSector(data, false, false, undefined, true);
+      scene.add(root);
+      root.traverse((o) => {
+        if (o.name.endsWith("-debug")) o.visible = false;
+      });
+      const target = new T.Vector3(1465.56, 0, 916.23),
+        camera = new T.PerspectiveCamera(45, 1, 1, 10000);
+      camera.position.copy(target).add(new T.Vector3(80, 100, 130));
+      camera.lookAt(target);
+      let revision = 1;
+      function render() {
+        light.prepare(target, [0, 0], 180, revision, false);
+        renderer.info.reset();
+        renderer.render(scene, camera);
+      }
+      render();
+      window.testLighting = {
+        scene,
+        renderer,
+        light,
+        target,
+        camera,
+        render,
+        root,
+        invalidate: () => revision++,
+      };
+    </script>
+  </body>
+</html>

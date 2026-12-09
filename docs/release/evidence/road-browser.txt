@@ -1,0 +1,30 @@
+
+> polam-right@1.0.0 test:roads:browser
+> node tests/roads-browser.mjs
+
+ROAD BROWSER PASS [
+  {
+    label: 'junction-before',
+    fps: 11.765167261461235,
+    drawCalls: 13,
+    triangles: 68179
+  },
+  {
+    label: 'junction-after',
+    fps: 9.972741174124062,
+    drawCalls: 17,
+    triangles: 74316
+  },
+  {
+    label: 'median-close',
+    fps: 9.37543947372533,
+    drawCalls: 15,
+    triangles: 53799
+  },
+  {
+    label: 'mobile',
+    fps: 38.29950210647265,
+    drawCalls: 18,
+    triangles: 74316
+  }
+] { loadMs: 2176, errors: [] }

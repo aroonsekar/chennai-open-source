@@ -1,0 +1,295 @@
+{
+  "method": "Production Chromium, SwiftShader software WebGL. Same camera for before/after; near details hidden for before, metadata remains loaded. 60 rAF samples per view. Actual mouse orbit and CDP touch drag/cancel, responsive resize, controls and reload. Not physical GPU results.",
+  "loadMs": 2176,
+  "samples": [
+    {
+      "label": "junction-before",
+      "meanFrameMs": 84.99666666666666,
+      "p95FrameMs": 150,
+      "fps": 11.765167261461235,
+      "heap": 89581619,
+      "state": {
+        "ready": true,
+        "site": {
+          "id": "utm44-206-719-signals",
+          "kind": "signals",
+          "sector": "utm44-206-719",
+          "xy": [
+            413889.64252593805,
+            1439217.146513144
+          ],
+          "local": [
+            1889.6425259380392,
+            782.8534868558846
+          ],
+          "name": "Reddy 2nd Street · signals",
+          "camera": [
+            17.01830999357207,
+            8,
+            -4.937319613179164
+          ],
+          "closeCamera": [
+            6.007329429386479,
+            3.2,
+            -1.9778759128992176
+          ],
+          "stats": {
+            "roads": 680,
+            "edgeSegments": 50080,
+            "laneSegments": 3520,
+            "crossings": 20,
+            "sourcedCrossings": 1,
+            "inferredCrossings": 19,
+            "signals": 6,
+            "potholes": 391,
+            "patches": 301,
+            "medians": 26,
+            "rejectedSupport": 0,
+            "rejectedGrade": 17,
+            "rejectedPoleOnRoad": 10
+          }
+        },
+        "view": "street",
+        "enabled": false,
+        "stats": {
+          "roads": 52,
+          "edgeSegments": 2474,
+          "laneSegments": 199,
+          "crossings": 3,
+          "sourcedCrossings": 0,
+          "inferredCrossings": 3,
+          "signals": 1,
+          "potholes": 16,
+          "patches": 16,
+          "medians": 0,
+          "rejectedSupport": 0,
+          "rejectedGrade": 0,
+          "rejectedPoleOnRoad": 3
+        },
+        "drawCalls": 13,
+        "triangles": 68179,
+        "frameMs": 82.58908815581661,
+        "loaded": 4,
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "label": "junction-after",
+      "meanFrameMs": 100.27333333333333,
+      "p95FrameMs": 266.60000000000036,
+      "fps": 9.972741174124062,
+      "heap": 91054432,
+      "state": {
+        "ready": true,
+        "site": {
+          "id": "utm44-206-719-signals",
+          "kind": "signals",
+          "sector": "utm44-206-719",
+          "xy": [
+            413889.64252593805,
+            1439217.146513144
+          ],
+          "local": [
+            1889.6425259380392,
+            782.8534868558846
+          ],
+          "name": "Reddy 2nd Street · signals",
+          "camera": [
+            17.01830999357207,
+            8,
+            -4.937319613179164
+          ],
+          "closeCamera": [
+            6.007329429386479,
+            3.2,
+            -1.9778759128992176
+          ],
+          "stats": {
+            "roads": 680,
+            "edgeSegments": 50080,
+            "laneSegments": 3520,
+            "crossings": 20,
+            "sourcedCrossings": 1,
+            "inferredCrossings": 19,
+            "signals": 6,
+            "potholes": 391,
+            "patches": 301,
+            "medians": 26,
+            "rejectedSupport": 0,
+            "rejectedGrade": 17,
+            "rejectedPoleOnRoad": 10
+          }
+        },
+        "view": "street",
+        "enabled": true,
+        "stats": {
+          "roads": 52,
+          "edgeSegments": 2474,
+          "laneSegments": 199,
+          "crossings": 3,
+          "sourcedCrossings": 0,
+          "inferredCrossings": 3,
+          "signals": 1,
+          "potholes": 16,
+          "patches": 16,
+          "medians": 0,
+          "rejectedSupport": 0,
+          "rejectedGrade": 0,
+          "rejectedPoleOnRoad": 3
+        },
+        "drawCalls": 17,
+        "triangles": 74316,
+        "frameMs": 99.38639181340424,
+        "loaded": 4,
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "label": "median-close",
+      "meanFrameMs": 106.66166666666668,
+      "p95FrameMs": 200,
+      "fps": 9.37543947372533,
+      "heap": 45589052,
+      "state": {
+        "ready": true,
+        "site": {
+          "id": "utm44-206-719-medians",
+          "kind": "medians",
+          "sector": "utm44-206-719",
+          "xy": [
+            412806.6516338462,
+            1438414.227813147
+          ],
+          "local": [
+            806.6516338462155,
+            1585.7721868529445
+          ],
+          "name": "Mount - Poonamallee - Avadi Road · divider",
+          "camera": [
+            -6.973919722230136,
+            8,
+            -16.290010549655562
+          ],
+          "closeCamera": [
+            -2.6950288251222885,
+            3.2,
+            -5.721609881122619
+          ],
+          "stats": {
+            "roads": 680,
+            "edgeSegments": 50080,
+            "laneSegments": 3520,
+            "crossings": 20,
+            "sourcedCrossings": 1,
+            "inferredCrossings": 19,
+            "signals": 6,
+            "potholes": 391,
+            "patches": 301,
+            "medians": 26,
+            "rejectedSupport": 0,
+            "rejectedGrade": 17,
+            "rejectedPoleOnRoad": 10
+          }
+        },
+        "view": "close",
+        "enabled": true,
+        "stats": {
+          "roads": 35,
+          "edgeSegments": 2310,
+          "laneSegments": 277,
+          "crossings": 0,
+          "sourcedCrossings": 0,
+          "inferredCrossings": 0,
+          "signals": 0,
+          "potholes": 21,
+          "patches": 12,
+          "medians": 10,
+          "rejectedSupport": 0,
+          "rejectedGrade": 0,
+          "rejectedPoleOnRoad": 0
+        },
+        "drawCalls": 15,
+        "triangles": 53799,
+        "frameMs": 107.12758045212549,
+        "loaded": 4,
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "label": "mobile",
+      "meanFrameMs": 26.109999999999975,
+      "p95FrameMs": 50,
+      "fps": 38.29950210647265,
+      "heap": 130397465,
+      "state": {
+        "ready": true,
+        "site": {
+          "id": "utm44-206-719-signals",
+          "kind": "signals",
+          "sector": "utm44-206-719",
+          "xy": [
+            413889.64252593805,
+            1439217.146513144
+          ],
+          "local": [
+            1889.6425259380392,
+            782.8534868558846
+          ],
+          "name": "Reddy 2nd Street · signals",
+          "camera": [
+            17.01830999357207,
+            8,
+            -4.937319613179164
+          ],
+          "closeCamera": [
+            6.007329429386479,
+            3.2,
+            -1.9778759128992176
+          ],
+          "stats": {
+            "roads": 680,
+            "edgeSegments": 50080,
+            "laneSegments": 3520,
+            "crossings": 20,
+            "sourcedCrossings": 1,
+            "inferredCrossings": 19,
+            "signals": 6,
+            "potholes": 391,
+            "patches": 301,
+            "medians": 26,
+            "rejectedSupport": 0,
+            "rejectedGrade": 17,
+            "rejectedPoleOnRoad": 10
+          }
+        },
+        "view": "street",
+        "enabled": true,
+        "stats": {
+          "roads": 52,
+          "edgeSegments": 2474,
+          "laneSegments": 199,
+          "crossings": 3,
+          "sourcedCrossings": 0,
+          "inferredCrossings": 3,
+          "signals": 1,
+          "potholes": 16,
+          "patches": 16,
+          "medians": 0,
+          "rejectedSupport": 0,
+          "rejectedGrade": 0,
+          "rejectedPoleOnRoad": 3
+        },
+        "drawCalls": 18,
+        "triangles": 74316,
+        "frameMs": 27.36319146476776,
+        "loaded": 4,
+        "errors": [],
+        "warnings": []
+      }
+    }
+  ],
+  "errors": []
+}

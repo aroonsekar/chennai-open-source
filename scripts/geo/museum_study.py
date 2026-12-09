@@ -1,0 +1,57 @@
+"""A source-footprint study of the museum theatre's curved arcade.
+Generates bundled visual geometry only; original public sectors stay unchanged.
+"""
+import json,math
+from pathlib import Path
+import numpy as np
+from shapely.geometry import Polygon,LineString,Point
+from shapely import constrained_delaunay_triangles,set_precision
+from shapely.ops import unary_union
+from pyproj import Transformer
+from geometry_metrics import missing_area
+R=Path(__file__).resolve().parents[2];D=json.load(open(R/'public/world/utm44-209-722.json'));byid={b['id']:b for b in D['buildings']};child=byid['w1126975451'];parent=byid['w1126975457'];p=Polygon(child['rings'][0],child['rings'][1:]);outer=Polygon(parent['rings'][0],parent['rings'][1:])
+def polys(g):
+ if g.geom_type=='Polygon':return [g]
+ return [p for c in getattr(g,'geoms',[]) for p in polys(c)]
+def rings(g):return [[[round(x,3),round(z,3)] for x,z in r.coords] for r in [g.exterior,*g.interiors]]
+# The source's long, closely sampled curved frontage is identified by actual
+# vertex coordinates, not a freehand ellipse or an arbitrary map rotation.
+rr=child['rings'][0];arc=LineString(rr[14:31]);coords=np.asarray(arc.coords);A=np.column_stack([2*coords[:,0],2*coords[:,1],np.ones(len(coords))]);sol=np.linalg.lstsq(A,(coords**2).sum(axis=1),rcond=None)[0];center=Point(sol[:2]);radius=math.sqrt(sol[2]+sol[0]**2+sol[1]**2)
+front=Polygon([center.coords[0],*arc.coords,center.coords[0]]);shell=p.difference(p.buffer(-2.3)).intersection(front);body=p.difference(shell);parts=[]
+def part(g,bottom,top,color):
+ for poly in polys(set_precision(g,.001)):
+  if poly.area>.00001:parts.append({'rings':rings(poly),'bottom':bottom,'top':top,'color':color})
+red='#a85f4e';cream='#e5d9bd';part(p,0,.8,'#aa937d');part(body,.8,7.1,red)
+# Measured source curve fixes plan orientation. Bay count/depth/heights are
+# architectural inference from the retained public-domain 2007 photograph.
+count=11;step=arc.length/count;half_pier=.35;openings=[]
+def wedge(a,b):return Polygon([center.coords[0],arc.interpolate(a).coords[0],arc.interpolate(b).coords[0],center.coords[0]])
+for i in range(count+1):part(shell.intersection(wedge(max(0,i*step-half_pier),min(arc.length,i*step+half_pier))),.8,7.1,red)
+for i in range(count):
+ a=i*step+half_pier;b=(i+1)*step-half_pier;middle=arc.interpolate((a+b)/2);cx,cz=center.coords[0];nx,nz=middle.x-cx,middle.y-cz;distance=math.hypot(nx,nz);nx,nz=nx/distance,nz/distance
+ openings.append({'outer':[middle.x,middle.y],'inward':[-nx,-nz],'spring_y':4.3,'crown_y':5.7})
+ for j in range(8):
+  lo=a+(b-a)*j/8;hi=a+(b-a)*(j+1)/8;lower=4.3+1.4*math.sin(math.pi*j/8);upper=4.3+1.4*math.sin(math.pi*(j+1)/8)
+  for poly in polys(set_precision(shell.intersection(wedge(lo,hi)),.001)):
+   if poly.area<.00001:continue
+   triangles=[]
+   def height(x,z):
+    station=arc.project(Point(x,z));t=max(0,min(1,(station-lo)/(hi-lo)));return lower+(upper-lower)*t
+   # Closed spandrel with a varying arch soffit, plus top and vertical sides.
+   for tri in constrained_delaunay_triangles(poly).geoms:
+    vertices=list(tri.exterior.coords)[:3]
+    triangles.extend([[x,z,7.1] for x,z in vertices]);triangles.extend([[x,z,height(x,z)] for x,z in reversed(vertices)])
+   for ring in [poly.exterior,*poly.interiors]:
+    for u,v in zip(ring.coords,list(ring.coords)[1:]):
+     triangles.extend([[*u,height(*u)],[*v,height(*v)],[*u,7.1],[*v,height(*v)],[*v,7.1],[*u,7.1]])
+   parts.append({'rings':rings(poly),'bottom':lower,'top':7.1,'color':red,'triangles':triangles})
+for bottom,top,color in [(7.1,7.24,cream),(7.24,7.65,red),(7.65,7.82,cream),(7.82,8.05,'#975746')]:part(p,bottom,top,color)
+part(p.difference(p.buffer(-.55)),8.05,8.8,red)
+# The source parent duplicates this entire mapped child. Render the remaining
+# parent volume once, retaining both original OSM records in flat/source mode.
+parent_parts=[rings(g) for g in polys(set_precision(outer.difference(p),.001))];rebuilt=unary_union([Polygon(r[0],r[1:]) for r in parent_parts]+[p]);ox,oy=D['origin'];lonlat=Transformer.from_crs(32644,4326,always_xy=True).transform(ox+p.centroid.x,oy-p.centroid.y)
+model={'source_id':child['id'],'parent_id':parent['id'],'origin':D['origin'],'source_rings':child['rings'],'parent_source_rings':parent['rings'],'parent_rings':parent_parts,'frontage':list(arc.coords),'openings':openings,'landmark':{'id':child['id'],'name':'Government Museum Theatre','display_name':'Museum Theatre · arcade study','xy':[ox+p.centroid.x,oy-p.centroid.y],'lonlat':list(lonlat),'featured':True,'inside_generated_core':True,'footprint_id':child['id'],'geometry_role':'mapped theatre footprint within Government Museum complex','model_status':'inferred curved-arcade study; 2007 photographic reference'},'study':{'id':child['id'],'name':'Museum Theatre curved arcade study','height_source':'inferred 8.8 m parapet, 2.3 m arcade depth, eleven bays; no surveyed dimensions','parts':parts}}
+(R/'src/world/landmarks/museum-data.ts').write_text('// Generated by scripts/geo/museum_study.py; © OpenStreetMap contributors, ODbL; explicitly inferred architecture.\nexport const museumData = '+json.dumps(model,separators=(',',':'))+';\n')
+model_polys=[Polygon(part['rings'][0],part['rings'][1:]) for part in parts];footprint=unary_union(model_polys);outside=missing_area(footprint,p);missing=missing_area(p,footprint);parent_missing=missing_area(outer,rebuilt);parent_excess=missing_area(rebuilt,outer)
+assert max(outside,missing,parent_missing,parent_excess)<.000001
+report={'source_id':child['id'],'sector':D['id'],'source_area_m2':p.area,'parent_overlap_m2':p.intersection(outer).area,'parent_displacement_m':outer.hausdorff_distance(rebuilt),'model_footprint_deviation_m':p.hausdorff_distance(footprint),'missing_beyond_2mm_m2':missing,'outside_beyond_2mm_m2':outside,'parent_missing_beyond_2mm_m2':parent_missing,'parent_excess_beyond_2mm_m2':parent_excess,'source_frontage_length_m':arc.length,'fitted_frontage_radius_m':radius,'parts':len(parts),'status':'footprint-constrained architectural study; actual-mesh and browser checks pending','inferred':'11 bays, 8.8 m parapet height, 2.3 m arcade depth, arch heights/trim/colour placement. Source curve determines plan orientation; photograph is from 2007, not current-condition survey.'};(R/'data/chennai/validation/museum-theatre-study.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

@@ -1,0 +1,79 @@
+{
+  "method": "Deterministic flat-ground controller schedules and actual rendered-joint sole transforms after one-second warm-up. Planting does not cover turns, acceleration, terrain steps or reference fidelity.",
+  "timing": [
+    {
+      "schedule": "15",
+      "elapsedSeconds": 3.0000000000000027,
+      "simulationSeconds": 2.999999999999992,
+      "distanceMetres": 8.2558195537609,
+      "sampledJumpApexMetres": 0.8199999999999996,
+      "observedLandingSeconds": 0.6,
+      "frameUncertaintySeconds": 0.06666666666666667
+    },
+    {
+      "schedule": "20",
+      "elapsedSeconds": 2.9999999999999973,
+      "simulationSeconds": 2.999999999999992,
+      "distanceMetres": 8.2558195537609,
+      "sampledJumpApexMetres": 0.814583333333333,
+      "observedLandingSeconds": 0.5499999999999999,
+      "frameUncertaintySeconds": 0.05
+    },
+    {
+      "schedule": "30",
+      "elapsedSeconds": 2.999999999999999,
+      "simulationSeconds": 2.999999999999992,
+      "distanceMetres": 8.2558195537609,
+      "sampledJumpApexMetres": 0.8199999999999996,
+      "observedLandingSeconds": 0.5666666666666667,
+      "frameUncertaintySeconds": 0.03333333333333333
+    },
+    {
+      "schedule": "60",
+      "elapsedSeconds": 2.9999999999999942,
+      "simulationSeconds": 2.999999999999992,
+      "distanceMetres": 8.2558195537609,
+      "sampledJumpApexMetres": 0.8199999999999996,
+      "observedLandingSeconds": 0.55,
+      "frameUncertaintySeconds": 0.016666666666666666
+    },
+    {
+      "schedule": "120",
+      "elapsedSeconds": 2.999999999999992,
+      "simulationSeconds": 2.999999999999992,
+      "distanceMetres": 8.2558195537609,
+      "sampledJumpApexMetres": 0.8204166666666662,
+      "observedLandingSeconds": 0.5500000000000005,
+      "frameUncertaintySeconds": 0.008333333333333333
+    },
+    {
+      "schedule": "irregular",
+      "elapsedSeconds": 3,
+      "simulationSeconds": 2.999999999999992,
+      "distanceMetres": 8.2558195537609,
+      "sampledJumpApexMetres": 0.8124999999999997,
+      "observedLandingSeconds": 0.557,
+      "frameUncertaintySeconds": 0.12
+    }
+  ],
+  "planting": [
+    {
+      "speedMetresPerSecond": 2.8,
+      "strideMetres": 1.65,
+      "stepsPerSecond": 3.393939393939394,
+      "maxSteadySoleHeightErrorMetres": 3.3306690738754696e-16,
+      "maxSteadyStanceSlipMetresPerSecond": 1.2766790291607322e-7,
+      "maxIKReachErrorMetres": 0
+    },
+    {
+      "speedMetresPerSecond": 5.2,
+      "strideMetres": 2.5,
+      "stepsPerSecond": 4.16,
+      "maxSteadySoleHeightErrorMetres": 3.0531133177191805e-16,
+      "maxSteadyStanceSlipMetresPerSecond": 2.622988759526379e-7,
+      "maxIKReachErrorMetres": 0
+    }
+  ],
+  "stallCatchupCapSeconds": 0.2,
+  "referenceConstants": "Unknown; no exact physics/backend match claimed"
+}

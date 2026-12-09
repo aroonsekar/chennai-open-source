@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "modified-but-valid JSON rejected by checksum",
+    "missing required dataset rejected with installation guidance",
+    "restored dataset verified"
+  ],
+  "result": "pass"
+}

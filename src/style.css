@@ -1,0 +1,308 @@
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #194c43;
+  background: #c7e2de;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+#view {
+  position: fixed;
+  inset: 0;
+}
+canvas {
+  display: block;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: #faf1d9;
+  color: #22564a;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+}
+button:focus-visible {
+  outline: 3px solid #e9a738;
+  outline-offset: 3px;
+}
+header {
+  position: absolute;
+  top: 24px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+.brand {
+  font:
+    800 30px "Outfit",
+    sans-serif;
+  letter-spacing: -1px;
+}
+.brand i {
+  color: #bd7035;
+  font-style: normal;
+}
+.brand small {
+  display: block;
+  font:
+    600 9px "DM Sans",
+    sans-serif;
+  letter-spacing: 3px;
+  margin-top: 4px;
+}
+.objective {
+  position: absolute;
+  top: 116px;
+  left: 30px;
+  padding: 20px 24px;
+  background: #fff8e8ed;
+  border: 1px solid #fff9;
+  border-radius: 20px;
+  box-shadow: 0 8px 35px #35584910;
+}
+.objective > span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #a5793b;
+}
+h1 {
+  font:
+    600 26px "Outfit",
+    sans-serif;
+  margin: 8px 0;
+}
+p {
+  font-size: 12px;
+  margin: 0;
+  color: #64776a;
+}
+aside {
+  position: absolute;
+  right: 30px;
+  top: 100px;
+  background: #fff8e8ed;
+  padding: 10px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+#map {
+  width: 156px;
+  height: 156px;
+  border-radius: 16px;
+}
+.stats {
+  padding: 12px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.stats b {
+  font:
+    600 28px "Outfit",
+    sans-serif;
+}
+.stats span {
+  font-size: 11px;
+  color: #65796d;
+}
+footer {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  min-width: 450px;
+}
+#prompt {
+  font-size: 13px;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 8px #fff;
+}
+#action {
+  background: #215e4d;
+  color: #fff2cc;
+  min-width: 230px;
+  box-shadow: 0 6px 25px #194c4330;
+}
+.ready {
+  animation: pulse 1.7s infinite;
+}
+#reset {
+  margin-top: 8px;
+  font-size: 11px;
+  padding: 6px 10px;
+}
+.help {
+  font-size: 11px;
+  margin-top: 12px;
+  background: #fff7e2d9;
+  padding: 8px 14px;
+  border-radius: 20px;
+}
+#toast {
+  position: absolute;
+  bottom: 180px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff6df;
+  padding: 12px 20px;
+  border-radius: 12px;
+  max-width: 90vw;
+  font-size: 13px;
+  transition: opacity 0.5s;
+  text-align: center;
+  pointer-events: none;
+}
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: #184f43b8;
+  backdrop-filter: blur(8px);
+  z-index: 5;
+  text-align: center;
+  padding-top: 30vh;
+  color: #fff2cd;
+}
+#overlay[hidden] {
+  display: none;
+}
+#overlay h2 {
+  font:
+    600 40px "Outfit",
+    sans-serif;
+  margin: 0 0 10px;
+}
+#overlay p {
+  color: #e0e3c9;
+  margin-bottom: 24px;
+}
+.touch {
+  display: none;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 7px #eab74555;
+  }
+}
+@media (pointer: coarse), (max-width: 700px) {
+  header {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+  }
+  .brand {
+    font-size: 25px;
+  }
+  .objective {
+    top: 82px;
+    left: 12px;
+    padding: 13px 15px;
+    max-width: calc(100vw - 125px);
+  }
+  h1 {
+    font-size: 19px;
+  }
+  .objective > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .objective p {
+    font-size: 10px;
+  }
+  #status {
+    display: none;
+  }
+  aside {
+    top: 85px;
+    right: 12px;
+    padding: 6px;
+    border-radius: 16px;
+  }
+  #map {
+    width: 94px;
+    height: 94px;
+    border-radius: 10px;
+  }
+  .stats {
+    padding: 6px;
+  }
+  .stats b {
+    font-size: 21px;
+  }
+  .stats span {
+    font-size: 9px;
+  }
+  .touch {
+    position: absolute;
+    bottom: 22px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .touch > div {
+    display: flex;
+    gap: 6px;
+    align-items: end;
+  }
+  .touch button {
+    pointer-events: auto;
+    padding: 0;
+    width: 50px;
+    height: 62px;
+    background: #fff5dcdb;
+    font-size: 13px;
+    box-shadow: 0 4px 15px #294e3d20;
+  }
+  .touch button[data-key="forward"] {
+    height: 80px;
+    background: #215e4d;
+    color: #fff2cc;
+  }
+  .touch button.held {
+    background: #e9b349;
+    color: #164e48;
+    transform: translateY(2px);
+  }
+  footer {
+    bottom: 116px;
+    min-width: 0;
+    width: 95%;
+  }
+  .help {
+    display: none;
+  }
+  #reset {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+  #prompt {
+    font-size: 11px;
+  }
+  #action {
+    padding: 10px 18px;
+    min-width: 190px;
+  }
+  #toast {
+    bottom: 228px;
+    width: max-content;
+    max-width: 90vw;
+    font-size: 11px;
+  }
+  .objective {
+    max-width: calc(100vw - 128px);
+  }
+}

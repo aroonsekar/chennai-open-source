@@ -1,0 +1,46 @@
+{
+  "name": "polam-right",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "preview": "vite preview --host 0.0.0.0 --port 5175",
+    "test:browser": "node tests/browser.mjs",
+    "format": "prettier --write src tests index.html package.json tsconfig.json",
+    "test:world": "node tests/world-browser.mjs",
+    "test:world:mesh": "tsx scripts/validate_world.ts",
+    "test:world:stress": "node tests/world-stress.mjs",
+    "test:world:flight": "node tests/world-flight.mjs",
+    "test:driving": "node tests/chennai-driving-browser.mjs",
+    "test:driving:junctions": "node tests/chennai-driving-junctions.mjs",
+    "test:walking": "node tests/walking-browser.mjs",
+    "test:walking:environment": "node tests/walking-environment.mjs",
+    "test:character:study": "node tests/character-study-browser.mjs",
+    "measure:character": "tsx scripts/character_metrics.ts",
+    "test:roads": "tsx scripts/roads/audit.ts",
+    "test:roads:browser": "node tests/roads-browser.mjs",
+    "data:verify": "node scripts/release/verify-data.mjs",
+    "release:prepare": "python3 scripts/release/prepare.py",
+    "prebuild": "node scripts/release/copy-notices.mjs",
+    "test:release": "node scripts/release/smoke.mjs"
+  },
+  "dependencies": {
+    "proj4": "^2.23.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "playwright": "^1.56.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

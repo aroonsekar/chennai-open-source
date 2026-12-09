@@ -1,0 +1,14 @@
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
+const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+await page.goto('http://127.0.0.1:5175/world.html');await page.waitForFunction(()=>window.atlas,{}, {timeout:120000});
+await page.selectOption('#quality','medium');await page.selectOption('#landmark','r60961');await page.waitForTimeout(1800);
+await page.mouse.move(850,450);await page.mouse.wheel(0,-240);await page.waitForTimeout(800);
+await page.screenshot({path:'data/chennai/validation/browser/chepauk-study.png'});
+const stats=await page.evaluate(()=>window.atlas.stats());
+if(errors.length||stats.errors.length)throw Error(JSON.stringify({errors,stats}));
+fs.writeFileSync('data/chennai/validation/browser/stadium-report.json',JSON.stringify({date:new Date().toISOString(),renderer:'Chromium SwiftShader software WebGL',interaction:'Actual quality and landmark selectors, wheel zoom',stats,errors},null,2));
+const study=JSON.parse(fs.readFileSync('data/chennai/validation/stadium-study.json','utf8'));study.status='browser rendered; architectural dimensions remain inferred';study.browser_check={date:new Date().toISOString(),errors,screenshot:'browser/chepauk-study.png'};fs.writeFileSync('data/chennai/validation/stadium-study.json',JSON.stringify(study,null,2));
+await browser.close();console.log('Stadium browser check passed');

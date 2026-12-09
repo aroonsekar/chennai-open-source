@@ -1,0 +1,45 @@
+
+> polam-right@1.0.0 prebuild
+> node scripts/release/copy-notices.mjs
+
+
+> polam-right@1.0.0 build
+> tsc && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 166 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/character.html                            0.71 kB │ gzip:   0.37 kB
+dist/roads.html                                0.79 kB │ gzip:   0.39 kB
+dist/world.html                                0.87 kB │ gzip:   0.40 kB
+dist/index.html                                0.96 kB │ gzip:   0.52 kB
+dist/play.html                                 1.29 kB │ gzip:   0.60 kB
+dist/auto.html                                 1.37 kB │ gzip:   0.61 kB
+dist/assets/character-DK25WoDJ.css             1.04 kB │ gzip:   0.52 kB
+dist/assets/driving-Cohmh9Wz.css               1.31 kB │ gzip:   0.61 kB
+dist/assets/roads-BtU45JNh.css                 2.06 kB │ gzip:   0.89 kB
+dist/assets/world-BJ2jbMhN.css                 2.60 kB │ gzip:   1.04 kB
+dist/assets/style-Ct7yo-Fe.css                 3.65 kB │ gzip:   1.39 kB
+dist/assets/walking-C91VEtof.css               3.96 kB │ gzip:   1.35 kB
+dist/assets/game-h9roh6Cl.js                   1.13 kB │ gzip:   0.58 kB
+dist/assets/lighting-CdwuyLa5.js               2.52 kB │ gzip:   1.11 kB
+dist/assets/BufferGeometryUtils-B4mDow5-.js    3.84 kB │ gzip:   1.13 kB
+dist/assets/roads-Ckp6DZ2L.js                  4.07 kB │ gzip:   2.19 kB
+dist/assets/ride-D1dJLu8t.js                   4.96 kB │ gzip:   2.07 kB
+dist/assets/character-DrpMoshi.js              9.43 kB │ gzip:   4.44 kB
+dist/assets/game-CHqGU2jY.js                  10.80 kB │ gzip:   5.21 kB
+dist/assets/controller-CTKmdTRQ.js            13.84 kB │ gzip:   5.86 kB
+dist/assets/driving-DlpaTFUF.js               15.20 kB │ gzip:   6.84 kB
+dist/assets/walking-7UZ2mB3t.js               18.74 kB │ gzip:   7.86 kB
+dist/assets/OrbitControls-DnZ4OAhZ.js         19.11 kB │ gzip:   4.33 kB
+dist/assets/world-BKajnpn5.js                 20.04 kB │ gzip:   7.01 kB
+dist/assets/streamer-Dtw7gRC4.js             463.28 kB │ gzip: 113.95 kB
+dist/assets/three.module-C18vaanA.js         526.18 kB │ gzip: 134.53 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.98s

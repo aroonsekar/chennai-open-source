@@ -1,0 +1,61 @@
+{
+  "earned": 76,
+  "final": {
+    "x": 0,
+    "z": 7,
+    "yaw": 0,
+    "speed": 0,
+    "phase": "pickup",
+    "target": {
+      "name": "Mylai Tea Kadai",
+      "x": 0,
+      "z": 0
+    },
+    "save": {
+      "earnings": 76,
+      "trips": 1
+    },
+    "paused": false,
+    "pointers": 0,
+    "drawCalls": 49
+  },
+  "touch": {
+    "x": -0.3871500516743547,
+    "z": 5.736813869253902,
+    "yaw": 0.5336133371249995,
+    "speed": 4.741199999999997,
+    "phase": "pickup",
+    "target": {
+      "name": "Mylai Tea Kadai",
+      "x": 0,
+      "z": 0
+    },
+    "save": {
+      "earnings": 76,
+      "trips": 1
+    },
+    "paused": false,
+    "pointers": 2,
+    "drawCalls": 92
+  },
+  "canceled": {
+    "x": -0.8738668424326261,
+    "z": 5.0951102365678365,
+    "yaw": 0.6656133371249995,
+    "speed": 4.579860530600427,
+    "phase": "pickup",
+    "target": {
+      "name": "Mylai Tea Kadai",
+      "x": 0,
+      "z": 0
+    },
+    "save": {
+      "earnings": 76,
+      "trips": 1
+    },
+    "paused": false,
+    "pointers": 0,
+    "drawCalls": 102
+  },
+  "errors": []
+}

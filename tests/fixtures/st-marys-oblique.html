@@ -1,0 +1,13 @@
+<!doctype html><html><head><title>St Mary’s source-bounded architectural study</title><link rel="icon" href="data:,"></head><body style="margin:0"><script type="module">
+import * as T from 'three';
+import {buildSector} from '/src/world/rendering/sector.ts';
+import {stMarysData} from '/src/world/landmarks/st-marys.ts';
+const data=await (await fetch('/world/utm44-211-722.json')).json();
+const root=buildSector({...data,buildings:data.buildings.filter(b=>b.id===stMarysData.source_id),buildingParts:[],landmarkStudies:[],surfaces:[],lines:[],trees:[],roadMesh:[],terrainSurface:[],terrainMesh:[],terrainWalls:[]});
+const scene=new T.Scene();scene.background=new T.Color('#dce5dc');scene.add(root,new T.HemisphereLight('#fff5df','#859c88',2));
+const sun=new T.DirectionalLight('#fff4df',2.3);sun.position.set(600,100,-50);scene.add(sun);
+const center=new T.Vector3(stMarysData.nave_center[0]-7,10,stMarysData.nave_center[1]);
+const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshLambertMaterial({color:'#c9ceb0'}));floor.rotation.x=-Math.PI/2;floor.position.set(center.x,-.02,center.z);scene.add(floor);
+const camera=new T.PerspectiveCamera(36,innerWidth/innerHeight,.1,1000);camera.position.copy(center).add(new T.Vector3(-65,39,65));camera.lookAt(center);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;document.body.append(renderer.domElement);renderer.render(scene,camera);window.ready=true;
+</script></body></html>

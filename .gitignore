@@ -1,0 +1,32 @@
+node_modules/
+dist/
+artifacts/
+*.log
+.venv/
+data/chennai/raw/*.pbf
+data/chennai/raw/*.idx
+__pycache__/
+
+# Reproducible rejected mesh experiments are excluded; reports remain tracked.
+data/chennai/experiments/
+
+# Optional Overture CLI resumable download state.
+*.geojson.state
+
+# Local configuration and shareable release outputs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+public/licenses/
+
+# Data is distributed separately in the clean release
+/public/world/
+/public/licenses/
+/DATASET_MANIFEST.json
+/data/chennai/

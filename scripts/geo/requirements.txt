@@ -1,0 +1,5 @@
+shapely==2.2.0
+pyproj==3.8.0
+osmium==4.3.2
+requests==2.34.2
+pillow==13.0.0

@@ -1,0 +1,6 @@
+
+> polam-right@1.0.0 test:walking
+> node tests/walking-browser.mjs
+
+DELIVERY { earnings: 45, trips: 1 } 101.59306857441487 0
+WALKING BROWSER PASS

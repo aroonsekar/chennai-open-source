@@ -1,0 +1,26 @@
+// Loads the isolated pilot through Playwright routes; public world data is untouched.
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const dir=process.env.WORLD_RIBBON_ROOT||'data/chennai/experiments/ribbon-elevations',out='data/chennai/validation/browser';
+const label=process.env.WORLD_RIBBON_LABEL||'anna-flyover';
+const manifest=JSON.parse(fs.readFileSync(`${dir}/manifest.json`,'utf8'));
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+await page.route('**/world/manifest.json',route=>route.fulfill({contentType:'application/json',body:JSON.stringify(manifest)}));
+await page.route('**/world/utm44-*.json',route=>{const id=route.request().url().split('/').pop();return route.fulfill({contentType:'application/json',body:fs.readFileSync(`${dir}/${id}`)});});
+await page.goto('http://127.0.0.1:5175/world.html');
+await page.waitForFunction(()=>window.atlas,{}, {timeout:120000});
+await page.evaluate(()=>document.querySelector('.coverage').textContent='EXPERIMENT · INFERRED BRIDGE APPROACHES');
+const pattern=new RegExp(process.env.WORLD_RIBBON_LANDMARK||'Anna Flyover','i');
+const landmark=manifest.landmarks.find(l=>l.featured&&pattern.test(l.name))||manifest.landmarks.find(l=>pattern.test(l.name));
+if(!landmark)throw Error('Pilot landmark missing');
+if(!manifest.sectors.some(s=>landmark.xy[0]>=s.bounds[0]&&landmark.xy[0]<=s.bounds[2]&&landmark.xy[1]>=s.bounds[1]&&landmark.xy[1]<=s.bounds[3]))throw Error('Pilot manifest must cover the selected landmark; finish generation before testing');
+await page.selectOption('#landmark',landmark.id);
+await page.waitForFunction(()=>window.atlas.stats().pending===0&&window.atlas.stats().resident>=1);
+await page.mouse.move(900,500);await page.mouse.wheel(0,Number(process.env.WORLD_RIBBON_ZOOM||-650));await page.waitForTimeout(1800);
+await page.screenshot({path:`${out}/ribbon-${label}.png`});
+const stats=await page.evaluate(()=>window.atlas.stats());
+if(errors.length||stats.errors.length)throw Error(JSON.stringify({errors,stats}));
+fs.writeFileSync(`data/chennai/validation/ribbon-${label}-browser.json`,JSON.stringify({date:new Date().toISOString(),status:'isolated pilot; not promoted',renderer:'Chromium SwiftShader software WebGL',interaction:'Real landmark selector and wheel zoom; Playwright source-data route override',stats,errors},null,2));
+await browser.close();console.log('Isolated ribbon WebGL render passed',stats.triangles,stats.drawCalls);

@@ -1,0 +1,10 @@
+
+> polam-right@1.0.0 data:verify
+> node scripts/release/verify-data.mjs
+
+Verified 802 SHA-256 records; 246 sectors.
+
+> polam-right@1.0.0 data:verify
+> node scripts/release/verify-data.mjs
+
+Verified 802 SHA-256 records; 246 sectors.

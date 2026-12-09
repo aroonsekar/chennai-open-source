@@ -1,0 +1,47 @@
+{
+  "xy": [
+    [
+      417101.12538122176,
+      1442138.0686777693
+    ],
+    [
+      416791.6760527248,
+      1442189.788436268
+    ]
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Murugesan Street",
+    "osm_id": "w189500786",
+    "source": "OpenStreetMap",
+    "geometry_verified": "source-fidelity only",
+    "nodes": [
+      2001025744,
+      2197203133
+    ]
+  },
+  "width": 6,
+  "distance": [
+    0,
+    313.74164582721545
+  ],
+  "effective": [
+    0.0,
+    294.7491260216477
+  ],
+  "flat_intervals": [
+    [
+      0,
+      4.076022505411033
+    ],
+    [
+      298.82514852705873,
+      313.74164582721545
+    ]
+  ],
+  "heights": [
+    -0.0,
+    0.7061020483703316
+  ],
+  "provenance": "OSM w189500786, pinned 2026-11-14 snapshot; EPSG:32644; experimental inferred profile. Captured regression for a submillimetre cap sliver."
+}
